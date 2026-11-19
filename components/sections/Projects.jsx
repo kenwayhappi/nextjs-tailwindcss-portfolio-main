@@ -8,12 +8,12 @@ const projectsMeta = [
 	{
 		id: 'tcf-simulator',
 		category: 'Fullstack Web',
-		color: '#00f5ff',
-		gradient: 'from-cyan-600/30 via-blue-800/20 to-dark-950',
-		link: null,
+		color: '#dfb15b',
+		gradient: 'from-amber-500/30 via-blue-900/20 to-dark-950',
+		link: 'https://dokar-canada.vercel.app/',
 		featured: false,
-		tech: ['Next.js', 'React', 'Audio Engine', 'QCM & Chrono', 'TailwindCSS'],
-		images: ['/tcf.png'],
+		tech: ['Next.js / Web & Mobile', 'Vercel Cloud', 'Supabase PostgreSQL', 'IA Gemini', 'Audio Engine', 'QCM & Chrono'],
+		images: ['/tcf.png', '/tcf-dashboard.png'],
 	},
 	{
 		id: 'smartcollect',
@@ -101,7 +101,7 @@ const getImageLabel = (projectId, index) => {
 		return index === 0 ? "📸 Page d'accueil" : "📊 Dashboard Admin";
 	}
 	if (projectId === 'tcf-simulator') {
-		return "📸 Interface de Simulation TCF";
+		return index === 0 ? "📸 Interface Simulateur & Épreuves" : "📊 Tableau de Bord & Espace Candidat";
 	}
 	return `Aperçu ${index + 1}`;
 };
