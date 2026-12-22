@@ -1,139 +1,161 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { GraduationCap, Briefcase, Calendar, Building2 } from 'lucide-react';
 import { useLanguage } from '../../contexts/LanguageContext';
+import SpotlightCard from '../shared/SpotlightCard';
+import { DiamondBulletSvg } from '../shared/CustomIcons';
 
-const TimelineItem = ({ item, isExperience, index, currentBadge }) => (
+const easeExpo = [0.22, 1, 0.36, 1];
+
+const TimelineCard = ({ item, isExperience, index, currentBadge }) => (
 	<motion.div
-		initial={{ opacity: 0, x: -20 }}
-		whileInView={{ opacity: 1, x: 0 }}
-		viewport={{ once: true }}
-		transition={{ delay: index * 0.1, duration: 0.5 }}
-		className="relative pl-8 group"
+		initial={{ opacity: 0, y: 16 }}
+		whileInView={{ opacity: 1, y: 0 }}
+		viewport={{ once: true, margin: '-40px' }}
+		transition={{ duration: 0.5, delay: index * 0.06, ease: easeExpo }}
 	>
-		{/* Dot */}
-		<span
-			className={`absolute -left-[9px] top-1 w-[18px] h-[18px] rounded-full border-2 flex items-center justify-center transition-all duration-300 ${
-				isExperience && item.current
-					? 'bg-accent border-accent shadow-[0_0_12px_rgba(0,245,255,0.6)]'
-					: isExperience
-					? 'bg-white dark:bg-dark-950 border-accent/60 group-hover:border-accent'
-					: 'bg-white dark:bg-dark-950 border-primary-500/60 group-hover:border-primary-500'
-			}`}
-		>
-			{isExperience && item.current && (
-				<span className="w-2 h-2 rounded-full bg-slate-900 dark:bg-dark-950"></span>
-			)}
-		</span>
+		<SpotlightCard className="p-6 group">
+			<div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+				<span className="font-mono text-[11px] font-semibold text-cobalt-600 dark:text-cobalt-400">
+					{item.year}
+				</span>
+				<span className="font-mono text-[11px] text-titanium-500 dark:text-titanium-400">
+					{item.location}
+				</span>
+			</div>
 
-		<div className="glass-card p-5 space-y-3 group-hover:-translate-y-0.5 transition-transform duration-300 bg-white dark:bg-dark-900/60 border border-slate-200 dark:border-white/10 shadow-md">
-			<div className="flex flex-wrap items-start justify-between gap-2">
-				<h4 className="text-slate-900 dark:text-white font-bold text-sm leading-tight">
+			<div className="flex flex-wrap items-center justify-between gap-2 mb-1">
+				<h4 className="font-display text-base sm:text-lg font-bold text-titanium-900 dark:text-white group-hover:text-cobalt-600 dark:group-hover:text-cobalt-400 transition-colors">
 					{isExperience ? item.title : item.degree}
 				</h4>
 				{isExperience && item.current && (
-					<span className="flex-shrink-0 px-2 py-0.5 text-[10px] font-mono font-bold text-terminalGreen bg-terminalGreen/10 border border-terminalGreen/30 rounded-full">
+					<span className="font-mono text-[10px] px-2.5 py-0.5 rounded-full bg-liveGreen/10 border border-liveGreen/30 text-liveGreen">
 						{currentBadge}
 					</span>
 				)}
 			</div>
 
-			<div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-600 dark:text-slate-400">
-				<span className={`font-semibold ${isExperience ? 'text-indigo-600 dark:text-accent font-bold' : 'text-primary-600 dark:text-primary-400 font-bold'}`}>
-					{isExperience ? item.company : item.school}
-				</span>
-				<span className="flex items-center gap-1 font-mono">
-					<Building2 className="w-3 h-3" />
-					{item.location}
-				</span>
-				<span className="flex items-center gap-1 font-mono">
-					<Calendar className="w-3 h-3" />
-					{item.year}
-				</span>
-			</div>
+			<p className="text-sm font-medium text-titanium-600 dark:text-titanium-300 mb-3">
+				{isExperience ? item.company : item.school}
+			</p>
 
 			{isExperience && item.tasks && (
-				<ul className="space-y-1 border-t border-slate-200 dark:border-white/10 pt-2 mt-2">
+				<ul className="space-y-2 pt-3 mt-3 border-t border-titanium-900/10 dark:border-white/[0.08]">
 					{item.tasks.map((task, i) => (
-						<li key={i} className="flex items-start gap-2 text-xs text-slate-700 dark:text-slate-300">
-							<span className="flex-shrink-0 mt-1 w-1.5 h-1.5 rounded-full bg-accent"></span>
-							{task}
+						<li
+							key={i}
+							className="flex items-start gap-2.5 text-xs sm:text-sm text-titanium-600 dark:text-titanium-400 leading-relaxed"
+						>
+							<DiamondBulletSvg className="w-2.5 h-2.5 text-cobalt-500 flex-shrink-0 mt-1.5" />
+							<span>{task}</span>
 						</li>
 					))}
 				</ul>
 			)}
 
-			{item.tags && (
-				<div className="flex flex-wrap gap-1.5 pt-1">
+			{item.tags && item.tags.length > 0 && (
+				<div className="flex flex-wrap gap-1.5 mt-4">
 					{item.tags.map((tag) => (
 						<span
 							key={tag}
-							className={`px-2 py-0.5 text-[10px] font-mono font-semibold rounded-full border ${
-								isExperience
-									? 'text-indigo-600 dark:text-accent bg-indigo-50 dark:bg-accent/10 border-indigo-200 dark:border-accent/20'
-									: 'text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-500/10 border-primary-200 dark:border-primary-500/20'
-							}`}
+							className="px-2.5 py-0.5 rounded-md font-mono text-[10px] bg-titanium-100 dark:bg-white/[0.04] border border-titanium-900/10 dark:border-white/[0.08] text-titanium-600 dark:text-titanium-400"
 						>
 							{tag}
 						</span>
 					))}
 				</div>
 			)}
-		</div>
+		</SpotlightCard>
 	</motion.div>
 );
 
 const Parcours = () => {
-	const { t } = useLanguage();
+	const { lang, t } = useLanguage();
 	const p = t.parcours;
+	const [activeTab, setActiveTab] = useState('all');
+
+	const tabs = [
+		{ id: 'all', label: lang === 'fr' ? 'Tout' : 'All' },
+		{ id: 'experience', label: p.experienceTitle },
+		{ id: 'education', label: p.formationTitle },
+	];
 
 	return (
 		<section id="parcours" className="scroll-mt-24 py-8">
 			<motion.div
-				initial={{ opacity: 0, y: 20 }}
+				initial={{ opacity: 0, y: 18 }}
 				whileInView={{ opacity: 1, y: 0 }}
-				viewport={{ once: true }}
-				transition={{ duration: 0.6 }}
+				viewport={{ once: true, margin: '-80px' }}
+				transition={{ duration: 0.65, ease: easeExpo }}
+				className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12"
 			>
-				{/* Section Header */}
-				<div className="mb-12 text-center lg:text-left">
-					<p className="font-mono text-primary-500 text-sm mb-2 tracking-widest">{p.sectionNum}</p>
-					<h2 className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white">
-						{p.title} <span className="text-gradient">{p.titleHighlight}</span>
+				<div>
+					<p className="font-mono text-xs uppercase tracking-[0.2em] text-cobalt-600 dark:text-cobalt-400 mb-2">
+						02 · {p.formationTitle} &amp; {p.experienceTitle}
+					</p>
+					<h2 className="font-display text-4xl sm:text-5xl font-bold tracking-[-0.03em] text-titanium-900 dark:text-white">
+						{p.title} <span className="cobalt-text-gradient">{p.titleHighlight}</span>
 					</h2>
 				</div>
 
-				<div className="grid lg:grid-cols-2 gap-10 lg:gap-16 mt-6">
-					{/* Education */}
-					<div>
-						<div className="flex items-center gap-3 mb-8">
-							<div className="p-2.5 bg-primary-500/10 border border-primary-500/20 rounded-xl">
-								<GraduationCap className="w-6 h-6 text-primary-500" />
-							</div>
-							<h3 className="text-xl font-bold text-slate-900 dark:text-white">{p.formationTitle}</h3>
-						</div>
-						<div className="relative border-l-2 border-primary-500/30 ml-[9px] space-y-6 pb-6">
-							{p.education.map((item, index) => (
-								<TimelineItem key={index} item={item} isExperience={false} index={index} currentBadge={p.currentBadge} />
-							))}
-						</div>
-					</div>
-
-					{/* Experience */}
-					<div>
-						<div className="flex items-center gap-3 mb-8">
-							<div className="p-2.5 bg-accent/10 border border-accent/20 rounded-xl">
-								<Briefcase className="w-6 h-6 text-accent" />
-							</div>
-							<h3 className="text-xl font-bold text-slate-900 dark:text-white">{p.experienceTitle}</h3>
-						</div>
-						<div className="relative border-l-2 border-accent/30 ml-[9px] space-y-6 pb-6">
-							{p.experience.map((item, index) => (
-								<TimelineItem key={index} item={item} isExperience={true} index={index} currentBadge={p.currentBadge} />
-							))}
-						</div>
-					</div>
+				{/* Segmented Pill Switcher */}
+				<div className="inline-flex p-1 rounded-xl titanium-surface self-start md:self-auto">
+					{tabs.map((tab) => (
+						<button
+							key={tab.id}
+							onClick={() => setActiveTab(tab.id)}
+							className={`px-4 py-2 rounded-lg font-mono text-xs font-medium transition-all duration-200 ${
+								activeTab === tab.id
+									? 'bg-cobalt-600 text-white shadow-sm'
+									: 'text-titanium-600 dark:text-titanium-400 hover:text-titanium-900 dark:hover:text-white'
+							}`}
+						>
+							{tab.label}
+						</button>
+					))}
 				</div>
 			</motion.div>
+
+			<div className={`grid gap-8 ${activeTab === 'all' ? 'lg:grid-cols-2' : 'grid-cols-1 max-w-3xl'}`}>
+				{(activeTab === 'all' || activeTab === 'experience') && (
+					<div className="space-y-4">
+						<div className="flex items-center justify-between px-1">
+							<h3 className="font-mono text-xs uppercase tracking-[0.18em] text-titanium-500 dark:text-titanium-400 font-semibold">
+								{p.experienceTitle}
+							</h3>
+							<span className="font-mono text-xs text-cobalt-500">0{p.experience.length}</span>
+						</div>
+						{p.experience.map((item, index) => (
+							<TimelineCard
+								key={index}
+								item={item}
+								isExperience={true}
+								index={index}
+								currentBadge={p.currentBadge}
+							/>
+						))}
+					</div>
+				)}
+
+				{(activeTab === 'all' || activeTab === 'education') && (
+					<div className="space-y-4">
+						<div className="flex items-center justify-between px-1">
+							<h3 className="font-mono text-xs uppercase tracking-[0.18em] text-titanium-500 dark:text-titanium-400 font-semibold">
+								{p.formationTitle}
+							</h3>
+							<span className="font-mono text-xs text-cobalt-500">0{p.education.length}</span>
+						</div>
+						{p.education.map((item, index) => (
+							<TimelineCard
+								key={index}
+								item={item}
+								isExperience={false}
+								index={index}
+								currentBadge={p.currentBadge}
+							/>
+						))}
+					</div>
+				)}
+			</div>
 		</section>
 	);
 };

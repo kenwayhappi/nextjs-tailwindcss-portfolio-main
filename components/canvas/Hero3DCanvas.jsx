@@ -1,150 +1,155 @@
 import { useEffect, useRef } from 'react';
-import * as THREE from 'three';
 
+/* Linear / Apple Pro Carbon & Cobalt Titanium Interactive Perspective Horizon Canvas */
 const Hero3DCanvas = () => {
-	const containerRef = useRef(null);
+	const canvasRef = useRef(null);
 
 	useEffect(() => {
-		if (!containerRef.current) return;
-		const container = containerRef.current;
+		const canvas = canvasRef.current;
+		if (!canvas) return;
+		const ctx = canvas.getContext('2d');
+		if (!ctx) return;
 
-		// Scene, Camera, Renderer
-		const scene = new THREE.Scene();
-		const camera = new THREE.PerspectiveCamera(
-			60,
-			container.clientWidth / container.clientHeight,
-			0.1,
-			1000
-		);
-		camera.position.z = 24;
+		let width = 0;
+		let height = 0;
+		let animationId;
+		const dpr = Math.min(window.devicePixelRatio || 1, 2);
+		const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-		const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-		renderer.setSize(container.clientWidth, container.clientHeight);
-		renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-		container.appendChild(renderer.domElement);
+		const mouse = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5 };
 
-		// Outer Icosahedron Wireframe
-		const geoOuter = new THREE.IcosahedronGeometry(9, 1);
-		const matOuter = new THREE.MeshBasicMaterial({
-			color: 0x00f5ff,
-			wireframe: true,
-			transparent: true,
-			opacity: 0.25,
-		});
-		const outerMesh = new THREE.Mesh(geoOuter, matOuter);
-		scene.add(outerMesh);
-
-		// Inner Dodecahedron Geometry
-		const geoInner = new THREE.DodecahedronGeometry(5.5, 0);
-		const matInner = new THREE.MeshBasicMaterial({
-			color: 0x6366f1,
-			wireframe: true,
-			transparent: true,
-			opacity: 0.45,
-		});
-		const innerMesh = new THREE.Mesh(geoInner, matInner);
-		scene.add(innerMesh);
-
-		// Particle Matrix System
-		const particleCount = 200;
-		const particlesGeo = new THREE.BufferGeometry();
-		const positions = new Float32Array(particleCount * 3);
-		const colors = new Float32Array(particleCount * 3);
-
-		for (let i = 0; i < particleCount * 3; i += 3) {
-			positions[i] = (Math.random() - 0.5) * 60;
-			positions[i + 1] = (Math.random() - 0.5) * 60;
-			positions[i + 2] = (Math.random() - 0.5) * 40;
-
-			// Cyan and Indigo gradient points
-			colors[i] = Math.random() * 0.4 + 0.2; // R
-			colors[i + 1] = Math.random() * 0.8 + 0.2; // G
-			colors[i + 2] = 1.0; // B
-		}
-
-		particlesGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-		particlesGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-
-		const particlesMat = new THREE.PointsMaterial({
-			size: 0.35,
-			vertexColors: true,
-			transparent: true,
-			opacity: 0.7,
-		});
-
-		const particleSystem = new THREE.Points(particlesGeo, particlesMat);
-		scene.add(particleSystem);
-
-		// Mouse Movement Interaction
-		let mouseX = 0;
-		let mouseY = 0;
-		let targetX = 0;
-		let targetY = 0;
-
-		const handleMouseMove = (event) => {
-			const windowHalfX = window.innerWidth / 2;
-			const windowHalfY = window.innerHeight / 2;
-			mouseX = (event.clientX - windowHalfX) * 0.001;
-			mouseY = (event.clientY - windowHalfY) * 0.001;
+		const resize = () => {
+			width = canvas.clientWidth;
+			height = canvas.clientHeight;
+			canvas.width = Math.floor(width * dpr);
+			canvas.height = Math.floor(height * dpr);
+			ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 		};
 
-		window.addEventListener('mousemove', handleMouseMove);
+		resize();
+		window.addEventListener('resize', resize);
 
-		// Resize handler
-		const handleResize = () => {
-			if (!container) return;
-			camera.aspect = container.clientWidth / container.clientHeight;
-			camera.updateProjectionMatrix();
-			renderer.setSize(container.clientWidth, container.clientHeight);
+		const onMouseMove = (e) => {
+			mouse.tx = e.clientX / (window.innerWidth || 1);
+			mouse.ty = e.clientY / (window.innerHeight || 1);
 		};
-		window.addEventListener('resize', handleResize);
+		window.addEventListener('mousemove', onMouseMove, { passive: true });
 
-		// Animation Loop
-		let animationFrameId;
-		const clock = new THREE.Clock();
+		// Floating titanium starfield / precision nodes
+		const nodes = Array.from({ length: 46 }, (_, i) => ({
+			x: ((i * 73) % 100) / 100,
+			y: ((i * 41) % 100) / 100,
+			depth: 0.3 + ((i * 19) % 70) / 100,
+			size: 1 + (i % 2) * 0.7,
+		}));
 
-		const animate = () => {
-			animationFrameId = requestAnimationFrame(animate);
-			const elapsedTime = clock.getElapsedTime();
+		let t = 0;
 
-			targetX += (mouseX - targetX) * 0.05;
-			targetY += (mouseY - targetY) * 0.05;
+		const draw = () => {
+			const isDark = document.documentElement.classList.contains('dark');
+			ctx.clearRect(0, 0, width, height);
 
-			outerMesh.rotation.x = elapsedTime * 0.08 + targetY * 2;
-			outerMesh.rotation.y = elapsedTime * 0.12 + targetX * 2;
+			if (!reducedMotion) t += 0.006;
+			mouse.x += (mouse.tx - mouse.x) * 0.04;
+			mouse.y += (mouse.ty - mouse.y) * 0.04;
 
-			innerMesh.rotation.x = -elapsedTime * 0.15 - targetY * 1.5;
-			innerMesh.rotation.y = -elapsedTime * 0.18 - targetX * 1.5;
-
-			particleSystem.rotation.y = elapsedTime * 0.03;
-
-			renderer.render(scene, camera);
-		};
-
-		animate();
-
-		// Cleanup
-		return () => {
-			cancelAnimationFrame(animationFrameId);
-			window.removeEventListener('mousemove', handleMouseMove);
-			window.removeEventListener('resize', handleResize);
-			if (container && renderer.domElement) {
-				container.removeChild(renderer.domElement);
+			// Top precision cobalt stage light (subtle, Apple Pro keynote feel)
+			const gx = width * (0.5 + (mouse.x - 0.5) * 0.18);
+			const gy = height * 0.12;
+			const grad = ctx.createRadialGradient(gx, gy, 10, gx, gy, Math.max(width, height) * 0.62);
+			if (isDark) {
+				grad.addColorStop(0, 'rgba(59, 130, 246, 0.16)');
+				grad.addColorStop(0.45, 'rgba(37, 99, 235, 0.05)');
+				grad.addColorStop(1, 'rgba(5, 7, 11, 0)');
+			} else {
+				grad.addColorStop(0, 'rgba(37, 99, 235, 0.09)');
+				grad.addColorStop(0.5, 'rgba(59, 130, 246, 0.03)');
+				grad.addColorStop(1, 'rgba(248, 250, 252, 0)');
 			}
-			geoOuter.dispose();
-			matOuter.dispose();
-			geoInner.dispose();
-			matInner.dispose();
-			particlesGeo.dispose();
-			particlesMat.dispose();
-			renderer.dispose();
+			ctx.fillStyle = grad;
+			ctx.fillRect(0, 0, width, height);
+
+			// Precision subtle architectural grid
+			const grid = 64;
+			const shiftX = (mouse.x - 0.5) * -14;
+			const shiftY = (mouse.y - 0.5) * -10;
+			ctx.strokeStyle = isDark ? 'rgba(226, 232, 240, 0.035)' : 'rgba(15, 23, 42, 0.045)';
+			ctx.lineWidth = 1;
+			ctx.beginPath();
+			for (let x = (shiftX % grid); x < width; x += grid) {
+				ctx.moveTo(x, 0);
+				ctx.lineTo(x, height);
+			}
+			for (let y = (shiftY % grid); y < height; y += grid) {
+				ctx.moveTo(0, y);
+				ctx.lineTo(width, y);
+			}
+			ctx.stroke();
+
+			// Kinetic titanium orbital arcs
+			const cx = width * 0.76 + (mouse.x - 0.5) * 28;
+			const cy = height * 0.45 + (mouse.y - 0.5) * 20;
+			const baseR = Math.min(width, height) * 0.36;
+
+			ctx.save();
+			ctx.strokeStyle = isDark ? 'rgba(96, 165, 250, 0.18)' : 'rgba(37, 99, 235, 0.16)';
+			ctx.lineWidth = 1;
+			ctx.beginPath();
+			ctx.arc(cx, cy, baseR, t * 0.4, t * 0.4 + Math.PI * 1.25);
+			ctx.stroke();
+
+			ctx.strokeStyle = isDark ? 'rgba(226, 232, 240, 0.09)' : 'rgba(15, 23, 42, 0.08)';
+			ctx.beginPath();
+			ctx.arc(cx, cy, baseR * 0.72, -t * 0.3, -t * 0.3 + Math.PI * 1.45);
+			ctx.stroke();
+			ctx.restore();
+
+			// Precision depth nodes + subtle cobalt connections near cursor
+			const pointerPx = mouse.x * width;
+			const pointerPy = mouse.y * height;
+
+			for (let i = 0; i < nodes.length; i++) {
+				const n = nodes[i];
+				const px = (n.x * width + (mouse.x - 0.5) * 35 * n.depth + width) % width;
+				const py = (n.y * height + Math.sin(t + i) * 6 * n.depth + (mouse.y - 0.5) * 25 * n.depth + height) % height;
+				const dist = Math.hypot(pointerPx - px, pointerPy - py);
+				const boost = dist < 200 ? 1 - dist / 200 : 0;
+
+				ctx.fillStyle = boost > 0.05
+					? `rgba(96, 165, 250, ${0.35 + boost * 0.65})`
+					: isDark
+					? `rgba(226, 232, 240, ${0.14 + n.depth * 0.22})`
+					: `rgba(15, 23, 42, ${0.12 + n.depth * 0.18})`;
+				ctx.beginPath();
+				ctx.arc(px, py, n.size + boost * 1.2, 0, Math.PI * 2);
+				ctx.fill();
+
+				if (boost > 0.2) {
+					ctx.strokeStyle = `rgba(59, 130, 246, ${boost * 0.28})`;
+					ctx.lineWidth = 1;
+					ctx.beginPath();
+					ctx.moveTo(px, py);
+					ctx.lineTo(pointerPx, pointerPy);
+					ctx.stroke();
+				}
+			}
+
+			animationId = requestAnimationFrame(draw);
+		};
+
+		draw();
+
+		return () => {
+			cancelAnimationFrame(animationId);
+			window.removeEventListener('resize', resize);
+			window.removeEventListener('mousemove', onMouseMove);
 		};
 	}, []);
 
 	return (
-		<div
-			ref={containerRef}
-			className="absolute inset-0 w-full h-full pointer-events-none z-0 overflow-hidden"
+		<canvas
+			ref={canvasRef}
+			className="absolute inset-0 w-full h-full pointer-events-none z-0"
 			aria-hidden="true"
 		/>
 	);

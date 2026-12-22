@@ -1,5 +1,3 @@
-const colors = require('tailwindcss/colors');
-
 module.exports = {
 	content: [
 		'./pages/**/*.{js,ts,jsx,tsx}',
@@ -9,43 +7,50 @@ module.exports = {
 	theme: {
 		extend: {
 			colors: {
-				primary: {
-					50: '#eef2ff',
-					100: '#e0e7ff',
-					400: '#818cf8',
-					500: '#6366f1',
-					600: '#4f46e5',
-					700: '#4338ca',
-					900: '#312e81',
+				carbon: {
+					950: '#05070B',
+					900: '#0B0F17',
+					850: '#101622',
+					800: '#161E2E',
+					700: '#232D42',
 				},
-				dark: {
-					950: '#030712', // Obsidian dark background
-					900: '#080B10', // Deep dashboard dark
-					800: '#0F172A', // Slate-900
-					700: '#1E293B', // Slate-800
-					600: '#334155', // Slate-700
+				titanium: {
+					50: '#F8FAFC',
+					100: '#F1F5F9',
+					200: '#E2E8F0',
+					300: '#CBD5E1',
+					400: '#94A3B8',
+					500: '#64748B',
+					600: '#475569',
+					700: '#334155',
+					900: '#0F172A',
 				},
-				accent: '#00f5ff', // Cyber cyan
-				violetAccent: '#a855f7', // Electric violet
-				terminalGreen: '#10b981', // Emerald green
+				cobalt: {
+					300: '#93C5FD',
+					400: '#60A5FA',
+					500: '#3B82F6',
+					600: '#2563EB',
+					700: '#1D4ED8',
+				},
+				liveGreen: '#10B981',
 			},
 			fontFamily: {
-				sans: ['Inter', 'sans-serif'],
-				mono: ['JetBrains Mono', 'monospace'],
+				display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+				sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+				mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
 			},
 			animation: {
-				'float': 'float 6s ease-in-out infinite',
-				'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-				'caret': 'blink 1s step-end infinite',
+				marquee: 'marquee 32s linear infinite',
+				'pulse-subtle': 'pulseSubtle 2.8s ease-in-out infinite',
 			},
 			keyframes: {
-				float: {
-					'0%, 100%': { transform: 'translateY(0)' },
-					'50%': { transform: 'translateY(-10px)' },
+				marquee: {
+					'0%': { transform: 'translateX(0%)' },
+					'100%': { transform: 'translateX(-50%)' },
 				},
-				blink: {
-					'from, to': { borderColor: 'transparent' },
-					'50%': { borderColor: '#00f5ff' },
+				pulseSubtle: {
+					'0%, 100%': { opacity: '1' },
+					'50%': { opacity: '0.4' },
 				},
 			},
 		},

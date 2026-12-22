@@ -1,62 +1,50 @@
-import { FaGithub, FaLinkedin, FaWhatsapp } from 'react-icons/fa';
 import { useLanguage } from '../../contexts/LanguageContext';
+import { MonogramMark, ArrowUpRightSvg } from './CustomIcons';
+
+const socialLinks = [
+	{ label: 'GitHub', href: 'https://github.com/kenwayhappi' },
+	{ label: 'LinkedIn', href: 'https://www.linkedin.com/feed/' },
+	{ label: 'WhatsApp', href: 'https://wa.me/237673563269' },
+];
 
 const AppFooter = () => {
 	const { t } = useLanguage();
 	const f = t.footer;
 
 	return (
-		<footer className="relative border-t border-slate-200 dark:border-white/10 mt-32 py-10 bg-slate-100 dark:bg-dark-950/80">
-			{/* Glow line */}
-			<div className="absolute top-0 left-1/2 -translate-x-1/2 w-64 h-px bg-gradient-to-r from-transparent via-accent/60 to-transparent"></div>
+		<footer className="border-t border-titanium-900/10 dark:border-white/[0.08] mt-24 bg-white/60 dark:bg-carbon-900/50 backdrop-blur-xl">
+			<div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-10">
+				<div className="grid md:grid-cols-3 gap-8 items-center">
+					<div className="flex items-center gap-3">
+						<MonogramMark className="w-8 h-8 text-titanium-900 dark:text-white" />
+						<div>
+							<p className="font-display text-sm font-bold text-titanium-900 dark:text-white">
+								Happi Mathis
+							</p>
+							<p className="font-mono text-[11px] text-titanium-500 dark:text-titanium-400">
+								&copy; {new Date().getFullYear()} — {f.rights}
+							</p>
+						</div>
+					</div>
 
-			<div className="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
-				{/* Logo + copyright */}
-				<div className="flex flex-col items-center md:items-start gap-1">
-					<span className="font-mono text-sm font-bold">
-						<span className="text-slate-900 dark:text-white">mathis</span>
-						<span className="text-accent">.</span>
-						<span className="text-primary-500">dev</span>
-					</span>
-					<p className="text-slate-600 dark:text-slate-400 text-xs font-mono">
-						&copy; {new Date().getFullYear()} Happi Mathis — {f.rights}
+					<p className="md:text-center font-mono text-[11px] uppercase tracking-[0.16em] text-titanium-500 dark:text-titanium-400">
+						DOUALA, CAMEROUN · 04°03&apos;N 09°42&apos;E
 					</p>
-				</div>
 
-				{/* Tagline */}
-				<p className="text-slate-600 dark:text-slate-400 text-xs font-mono text-center hidden md:block">
-					{f.tagline}
-				</p>
-
-				{/* Social links */}
-				<div className="flex items-center gap-4">
-					<a
-						href="https://github.com/kenwayhappi"
-						target="_blank"
-						rel="noopener noreferrer"
-						className="p-2 text-slate-700 dark:text-slate-400 hover:text-primary-600 dark:hover:text-accent hover:bg-slate-200 dark:hover:bg-white/10 rounded-lg transition-all duration-300 group"
-						aria-label="GitHub"
-					>
-						<FaGithub size={18} className="group-hover:scale-110 transition-transform" />
-					</a>
-					<a
-						href="https://www.linkedin.com/feed/"
-						target="_blank"
-						rel="noopener noreferrer"
-						className="p-2 text-slate-700 dark:text-slate-400 hover:text-primary-600 hover:bg-primary-500/10 rounded-lg transition-all duration-300 group"
-						aria-label="LinkedIn"
-					>
-						<FaLinkedin size={18} className="group-hover:scale-110 transition-transform" />
-					</a>
-					<a
-						href="https://wa.me/237673563269"
-						target="_blank"
-						rel="noopener noreferrer"
-						className="p-2 text-slate-700 dark:text-slate-400 hover:text-terminalGreen hover:bg-terminalGreen/10 rounded-lg transition-all duration-300 group"
-						aria-label="WhatsApp"
-					>
-						<FaWhatsapp size={18} className="group-hover:scale-110 transition-transform" />
-					</a>
+					<div className="flex items-center md:justify-end gap-5">
+						{socialLinks.map((item) => (
+							<a
+								key={item.label}
+								href={item.href}
+								target="_blank"
+								rel="noopener noreferrer"
+								className="group inline-flex items-center gap-1 font-mono text-xs text-titanium-600 dark:text-titanium-300 hover:text-cobalt-600 dark:hover:text-cobalt-400 transition-colors"
+							>
+								<span>{item.label}</span>
+								<ArrowUpRightSvg className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+							</a>
+						))}
+					</div>
 				</div>
 			</div>
 		</footer>
