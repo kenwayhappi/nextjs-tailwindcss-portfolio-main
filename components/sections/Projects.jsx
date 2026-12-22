@@ -10,10 +10,10 @@ const projectsMeta = [
 		category: 'Fullstack Web',
 		color: '#dfb15b',
 		gradient: 'from-amber-500/30 via-blue-900/20 to-dark-950',
-		link: 'https://dokar-canada.vercel.app/',
+		link: 'https://dokar-canada.com/',
 		featured: false,
 		tech: ['Next.js / Web & Mobile', 'Vercel Cloud', 'Supabase PostgreSQL', 'IA Gemini', 'Audio Engine', 'QCM & Chrono'],
-		images: ['/tcf.png', '/tcf-dashboard.png'],
+		images: ['/dokar-home.png', '/tcf.png', '/tcf-dashboard.png'],
 	},
 	{
 		id: 'smartcollect',
@@ -24,6 +24,16 @@ const projectsMeta = [
 		featured: true,
 		tech: ['Laravel 12 (REST API)', 'Expo React Native', 'MySQL', 'Leaflet.js', 'GPS Geolocation'],
 		images: ['/images/mobile-project-1.jpg', '/images/mobile-project-2.jpg'],
+	},
+	{
+		id: 'auditflow',
+		category: 'WordPress',
+		color: '#C9A227',
+		gradient: 'from-amber-600/30 via-blue-950/30 to-dark-950',
+		link: 'https://auditflowsarl.com',
+		featured: false,
+		tech: ['WordPress', 'PHP 8', 'Astra Child Theme', 'HTML5 / CSS3', 'Vanilla JS', 'Custom Post Types', 'Sécurité Web', 'SEO / JSON-LD'],
+		images: ['/auditflow.png'],
 	},
 	{
 		id: 'almanac',
@@ -101,7 +111,11 @@ const getImageLabel = (projectId, index) => {
 		return index === 0 ? "📸 Page d'accueil" : "📊 Dashboard Admin";
 	}
 	if (projectId === 'tcf-simulator') {
-		return index === 0 ? "📸 Interface Simulateur & Épreuves" : "📊 Tableau de Bord & Espace Candidat";
+		if (index === 0) return "📸 Page d'accueil — dokar-canada.com";
+		return index === 1 ? "🎯 Interface Simulateur & Épreuves" : "📊 Tableau de Bord & Espace Candidat";
+	}
+	if (projectId === 'auditflow') {
+		return "📸 Page d'accueil — AUDITFLOW SARL";
 	}
 	return `Aperçu ${index + 1}`;
 };
@@ -419,6 +433,41 @@ const Projects = () => {
 
 								{/* Description */}
 								<p className="text-slate-700 dark:text-slate-300 leading-relaxed text-sm">{displayedProject.description}</p>
+
+								{/* Optional Project Metadata & Key Realizations */}
+								{(displayedProject.client || displayedProject.role || displayedProject.year) && (
+									<div className="grid sm:grid-cols-3 gap-2.5 p-3.5 rounded-xl bg-slate-50 dark:bg-dark-800/70 border border-slate-200 dark:border-white/10 text-xs font-mono">
+										{displayedProject.client && (
+											<div>
+												<span className="text-slate-500 dark:text-slate-400 block text-[10px] uppercase tracking-wider">Client</span>
+												<span className="text-slate-800 dark:text-slate-200 font-semibold">{displayedProject.client}</span>
+											</div>
+										)}
+										{displayedProject.role && (
+											<div>
+												<span className="text-slate-500 dark:text-slate-400 block text-[10px] uppercase tracking-wider">Rôle</span>
+												<span className="text-slate-800 dark:text-slate-200 font-semibold">{displayedProject.role}</span>
+											</div>
+										)}
+										{displayedProject.year && (
+											<div>
+												<span className="text-slate-500 dark:text-slate-400 block text-[10px] uppercase tracking-wider">Année</span>
+												<span className="text-slate-800 dark:text-slate-200 font-semibold">{displayedProject.year}</span>
+											</div>
+										)}
+									</div>
+								)}
+
+								{displayedProject.highlights && displayedProject.highlights.length > 0 && (
+									<ul className="space-y-2 text-slate-700 dark:text-slate-300 text-xs sm:text-sm leading-relaxed">
+										{displayedProject.highlights.map((item, idx) => (
+											<li key={idx} className="flex items-start gap-2.5">
+												<CheckCircle2 className="w-4 h-4 text-primary-600 dark:text-accent flex-shrink-0 mt-0.5" />
+												<span>{item}</span>
+											</li>
+										))}
+									</ul>
+								)}
 
 								{/* Actions */}
 								<div className="flex flex-wrap items-center gap-3 pt-3 border-t border-slate-200 dark:border-white/10">

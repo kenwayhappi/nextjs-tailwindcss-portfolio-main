@@ -129,11 +129,11 @@ const translations = {
           title: 'Dokar Canada — Simulateur TCF Canada 2026', 
           subtitle: 'Plateforme Web & Mobile d\'Entraînement Officiel TCF (C.O, C.E, E.E, E.O)',
           isLocal: false,
-          liveUrl: 'https://dokar-canada.vercel.app/',
+          liveUrl: 'https://dokar-canada.com/',
           tags: ['Next.js / Web & Mobile', 'Vercel Cloud', 'Supabase PostgreSQL', 'IA Gemini', 'Compréhension C.E / C.O', 'Expression E.E / E.O'],
-          images: ['/tcf.png', '/tcf-dashboard.png'],
-          summary: 'Plateforme SaaS web et mobile de préparation officielle au TCF Canada déployée sur Vercel : 4 épreuves complètes, moteur audio, correction IA Gemini et gestion multi-rôles des abonnements.', 
-          description: "Plateforme officielle d'entraînement et d'examen blanc pour le Test de Connaissance du Français (TCF Canada & Tout Public), propulsée par Dokar Business Services et déployée en production sur Vercel avec Supabase PostgreSQL. Elle intègre l'ensemble des 4 épreuves clés : Compréhension Orale (C.O avec lecteur audio interactif), Compréhension Écrite (C.E avec chronométrage officiel et QCM), Expression Écrite (E.E avec évaluation automatisée par l'IA Google Gemini) et Expression Orale (E.O). Elle embarque une gestion multi-rôles complète (Super Administrateur, Centres de langues partenaires avec gestion des quotas d'élèves, Candidats individuels) avec calcul dynamique du décompte d'abonnement à la seconde près." 
+          images: ['/dokar-home.png', '/tcf.png', '/tcf-dashboard.png'],
+          summary: 'Plateforme SaaS web et mobile de préparation officielle au TCF Canada en ligne sur dokar-canada.com : 4 épreuves complètes, moteur audio, correction IA Gemini et gestion multi-rôles des abonnements.', 
+          description: "Plateforme officielle d'entraînement et d'examen blanc pour le Test de Connaissance du Français (TCF Canada & Tout Public), propulsée par Dokar Business Services et déployée en production sur dokar-canada.com avec Supabase PostgreSQL. Elle intègre l'ensemble des 4 épreuves clés : Compréhension Orale (C.O avec lecteur audio interactif), Compréhension Écrite (C.E avec chronométrage officiel et QCM), Expression Écrite (E.E avec évaluation automatisée par l'IA Google Gemini) et Expression Orale (E.O). Elle embarque une gestion multi-rôles complète (Super Administrateur, Centres de langues partenaires avec gestion des quotas d'élèves, Candidats individuels) avec calcul dynamique du décompte d'abonnement à la seconde près." 
         },
         { 
           id: 'smartcollect', 
@@ -144,6 +144,27 @@ const translations = {
           images: ['/images/mobile-project-1.jpg', '/images/mobile-project-2.jpg'],
           summary: 'Gestion intelligente des déchets urbains : signalement GPS citoyen en temps réel, itinéraire chauffeur optimisé et tableau de bord Mairie.', 
           description: "SmartCollect permet la gestion en temps réel de la salubrité urbaine à Douala. Les citoyens signalent les dépôts sauvages avec photo et GPS via l'application mobile React Native, les chauffeurs de camions benne visualisent les points de collecte optimisés sur carte interactive, et la Mairie de Douala suit les statistiques via un dashboard Leaflet.js. Inclut un système de réputation anti-spam et l'exportation de rapports PDF." 
+        },
+        { 
+          id: 'auditflow', 
+          title: 'AUDITFLOW SARL — Site vitrine, Blog & Portail Recrutement', 
+          subtitle: 'Cabinet d\'Audit, Finance, Conseil & Systèmes d\'Information — Douala',
+          client: 'AUDITFLOW SARL (Douala, Cameroun)',
+          role: 'Développeur WordPress Full-Stack & Designer UX/UI',
+          year: '2026',
+          isLocal: false,
+          liveUrl: 'https://auditflowsarl.com',
+          tags: ['WordPress', 'PHP 8', 'Astra Child Theme', 'HTML5 / CSS3', 'Vanilla JS', 'Custom Post Types', 'Sécurité Web', 'SEO / JSON-LD'],
+          images: ['/auditflow.png'],
+          summary: "Conception et développement sur-mesure des pages métiers, du blog et d'un portail de recrutement complet pour un cabinet d'audit, finance et cybersécurité à Douala, sans page builder lourd (thème enfant Astra 100 % PHP, CSS3 et Vanilla JS).", 
+          description: "Reprise, conception UX/UI et développement WordPress sur-mesure (thème enfant Astra 100 % PHP 8, CSS3 et Vanilla JS, sans page builder lourd) pour le cabinet pluridisciplinaire AUDITFLOW SARL à Douala.",
+          highlights: [
+            "Respect strict de la charte graphique existante (bleu marine #0A1F44, or #C9A227, typographies Fraunces & Inter, design tokens CSS).",
+            "Templates PHP sur-mesure : Nos services (Pôle Audit/Finance/COBAC/OHADA + Pôle IT/Cybersécurité avec bandeau défilant de logos d'éditeurs), À propos (compteurs animés), Contact (formulaire PHP natif sécurisé + Google Maps) et Actualités/Blog (filtres par catégorie, pagination, articles similaires).",
+            "Module Recrutement complet sans plugin payant : Custom Post Type « Offres » (Stage, CDI, CDD, meta boxes natives, filtrage animé) et Custom Post Type privé « Candidatures » avec upload de CV sécurisé (validation extension/MIME/magic bytes, stockage protégé par .htaccess et téléchargement authentifié en 1 clic depuis l'admin).",
+            "Conformité & UX : pages légales dédiées (Mentions légales, Politique de confidentialité, Politique de cookies), bandeau de consentement aux cookies en Vanilla JS et animations sobres respectant prefers-reduced-motion.",
+            "Performance & SEO : chargement conditionnel des assets par template, données structurées JSON-LD (Organization & JobPosting), compatibilité Yoast SEO et SMTP."
+          ]
         },
         { 
           id: 'almanac', 
@@ -364,11 +385,11 @@ const translations = {
           title: 'Dokar Canada — Official TCF Canada 2026 Simulator', 
           subtitle: 'Web & Mobile SaaS Training Platform for TCF Exams (Listening, Reading, Writing, Speaking)',
           isLocal: false,
-          liveUrl: 'https://dokar-canada.vercel.app/',
+          liveUrl: 'https://dokar-canada.com/',
           tags: ['Next.js / Web & Mobile', 'Vercel Cloud', 'Supabase PostgreSQL', 'Gemini AI', 'Listening & Reading (C.O, C.E)', 'Speaking & Writing (E.O, E.E)'],
-          images: ['/tcf.png', '/tcf-dashboard.png'],
-          summary: 'Official TCF Canada preparation & simulation SaaS platform deployed on Vercel: all 4 modules, audio engine, Gemini AI grading, and multi-tenant subscription management.', 
-          description: "Official web and mobile exam simulation SaaS built for the Test de Connaissance du Français (TCF Canada & General public), powered by Dokar Business Services and deployed live on Vercel backed by Supabase PostgreSQL. It simulates all 4 official exam modules: Listening Comprehension (interactive audio player), Reading Comprehension (real-time countdown timer & scoring), Written Expression (AI-assisted grading via Google Gemini), and Oral Expression. Features advanced multi-tier administration (Super Admin, Partner Language Schools managing student cohorts, and Individual Candidates) with second-by-second dynamic subscription expiration logic." 
+          images: ['/dokar-home.png', '/tcf.png', '/tcf-dashboard.png'],
+          summary: 'Official TCF Canada preparation & simulation SaaS platform live on dokar-canada.com: all 4 modules, audio engine, Gemini AI grading, and multi-tenant subscription management.', 
+          description: "Official web and mobile exam simulation SaaS built for the Test de Connaissance du Français (TCF Canada & General public), powered by Dokar Business Services and deployed live on dokar-canada.com backed by Supabase PostgreSQL. It simulates all 4 official exam modules: Listening Comprehension (interactive audio player), Reading Comprehension (real-time countdown timer & scoring), Written Expression (AI-assisted grading via Google Gemini), and Oral Expression. Features advanced multi-tier administration (Super Admin, Partner Language Schools managing student cohorts, and Individual Candidates) with second-by-second dynamic subscription expiration logic." 
         },
         { 
           id: 'smartcollect', 
@@ -379,6 +400,27 @@ const translations = {
           images: ['/images/mobile-project-1.jpg', '/images/mobile-project-2.jpg'],
           summary: 'Smart waste management: real-time citizen GPS reporting, driver route optimization, and City Council admin dashboard.', 
           description: "SmartCollect optimizes urban sanitation in Douala. Citizens report waste dumps with photos & GPS via the React Native mobile app, truck drivers follow optimized routes on interactive maps, and city administrators track metrics via a Leaflet.js dashboard. Includes anti-spam reputation rules and PDF report export." 
+        },
+        { 
+          id: 'auditflow', 
+          title: 'AUDITFLOW SARL — Corporate Site, Blog & Recruitment Portal', 
+          subtitle: 'Audit, Finance, Consulting & Cybersecurity Firm — Douala',
+          client: 'AUDITFLOW SARL (Douala, Cameroon)',
+          role: 'Full-Stack WordPress Developer & UX/UI Designer',
+          year: '2026',
+          isLocal: false,
+          liveUrl: 'https://auditflowsarl.com',
+          tags: ['WordPress', 'PHP 8', 'Astra Child Theme', 'HTML5 / CSS3', 'Vanilla JS', 'Custom Post Types', 'Web Security', 'SEO / JSON-LD'],
+          images: ['/auditflow.png'],
+          summary: 'Custom design and development of business pages, a blog, and a full recruitment portal for an audit, finance, and cybersecurity firm in Douala, built without heavy page builders (100% PHP, CSS3, and Vanilla JS Astra child theme).', 
+          description: 'Custom WordPress development and UX/UI design (100% PHP 8, CSS3, and Vanilla JS Astra child theme without heavy page builders) for the multidisciplinary firm AUDITFLOW SARL in Douala.',
+          highlights: [
+            'Strict adherence to the existing brand identity (navy blue #0A1F44, gold #C9A227, Fraunces & Inter typography, CSS design tokens).',
+            'Custom PHP templates: Services (Audit/Finance/COBAC/OHADA + IT/Cybersecurity with scrolling vendor logo marquee), About (animated counters), Contact (secure native PHP form + Google Maps), and News/Blog (category filters, pagination, related posts).',
+            'Full Recruitment module without paid plugins: "Offers" Custom Post Type (Internship, Permanent, Fixed-term, native meta boxes, animated filtering) and private "Applications" CPT storing submissions with secure CV uploads (extension/MIME/magic bytes validation, .htaccess-protected storage, 1-click authenticated admin download).',
+            'Compliance & UX: dedicated legal pages (Legal Notice, Privacy Policy, Cookie Policy), Vanilla JS cookie consent banner, and subtle scroll animations respecting prefers-reduced-motion.',
+            'Performance & SEO: conditional per-template asset loading, JSON-LD structured data (Organization & JobPosting), Yoast SEO and SMTP compatibility.'
+          ]
         },
         { 
           id: 'almanac', 
