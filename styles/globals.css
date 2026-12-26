@@ -10,7 +10,8 @@
   }
 
   body {
-    @apply bg-titanium-50 dark:bg-carbon-950 text-titanium-900 dark:text-titanium-100 font-sans antialiased overflow-x-hidden transition-colors duration-500 selection:bg-cobalt-500/25 selection:text-cobalt-700 dark:selection:text-white;
+    @apply bg-titanium-50 dark:bg-carbon-950 text-titanium-900 dark:text-titanium-100 font-sans antialiased transition-colors duration-500 selection:bg-cobalt-500/25 selection:text-cobalt-700 dark:selection:text-white;
+    overflow-x: clip;
   }
 }
 

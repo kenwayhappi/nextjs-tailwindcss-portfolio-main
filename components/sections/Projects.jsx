@@ -22,20 +22,20 @@ const projectsMeta = [
 		images: ['/dokar-home.png', '/tcf.png', '/tcf-dashboard.png'],
 	},
 	{
-		id: 'smartcollect',
-		category: 'Mobile & API',
-		link: null,
-		featured: true,
-		tech: ['Laravel 12 API', 'Expo React Native', 'MySQL', 'Leaflet.js', 'GPS'],
-		images: ['/images/mobile-project-1.jpg', '/images/mobile-project-2.jpg'],
-	},
-	{
 		id: 'auditflow',
 		category: 'WordPress',
 		link: 'https://auditflowsarl.com',
 		featured: false,
 		tech: ['WordPress', 'PHP 8', 'Astra Child Theme', 'Vanilla JS', 'Custom Post Types', 'JSON-LD'],
 		images: ['/auditflow.png'],
+	},
+	{
+		id: 'smartcollect',
+		category: 'Mobile & API',
+		link: null,
+		featured: true,
+		tech: ['Laravel 12 API', 'Expo React Native', 'MySQL', 'Leaflet.js', 'GPS'],
+		images: ['/images/mobile-project-1.jpg', '/images/mobile-project-2.jpg'],
 	},
 	{
 		id: 'almanac',
@@ -108,7 +108,131 @@ const getImageLabel = (projectId, index, lang) => {
 	return `${prefix} · ${lang === 'fr' ? 'Aperçu' : 'Preview'}`;
 };
 
-const ProjectCard = ({ project, onClick, index, lang }) => {
+/* Sticky Full-Cover Stack Card — Same top anchor + smooth fade/scale away as the next card covers it */
+const StickyStackCard = ({ project, onClick, index, total, lang }) => {
+	const num = String(index + 1).padStart(2, '0');
+	const totalStr = String(total).padStart(2, '0');
+
+	return (
+		<div
+			className="sticky top-[88px] pb-6 bg-titanium-50 dark:bg-carbon-950"
+			style={{
+				zIndex: index + 10,
+			}}
+		>
+			<SpotlightCard
+				onClick={() => onClick(project)}
+				role="button"
+				tabIndex={0}
+				onKeyDown={(e) => {
+					if (e.key === 'Enter' || e.key === ' ') {
+						e.preventDefault();
+						onClick(project);
+					}
+				}}
+				className="cursor-pointer group bg-white dark:bg-[#0B0F17] shadow-2xl shadow-titanium-900/20 dark:shadow-black/80 border border-titanium-900/15 dark:border-white/[0.12] hover:border-cobalt-500/60 lg:h-[430px]"
+			>
+				<div className="grid lg:grid-cols-12 items-stretch h-full">
+					{/* Left Visual Showcase */}
+					{project.images && project.images.length > 0 && (
+						<div className="lg:col-span-6 relative h-56 sm:h-72 lg:h-full overflow-hidden bg-carbon-950 border-b lg:border-b-0 lg:border-r border-titanium-900/10 dark:border-white/[0.08]">
+							<img
+								src={project.images[0]}
+								alt={project.title}
+								className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+							/>
+							<div className="absolute inset-0 bg-gradient-to-t from-carbon-950/60 via-transparent to-transparent opacity-65 group-hover:opacity-35 transition-opacity duration-300" />
+
+							<div className="absolute top-4 left-4 px-3 py-1 rounded-full bg-carbon-950/85 backdrop-blur-md border border-white/15 font-mono text-[11px] text-white font-semibold">
+								{num} / {totalStr}
+							</div>
+
+							<div className="absolute bottom-4 right-4 px-3 py-1 rounded-lg bg-carbon-950/85 backdrop-blur-md text-titanium-100 font-mono text-[10px] tracking-wider uppercase border border-white/10">
+								{String(project.images.length).padStart(2, '0')}{' '}
+								{project.images.length > 1
+									? lang === 'fr'
+										? 'vues'
+										: 'views'
+									: lang === 'fr'
+									? 'vue'
+									: 'view'}
+							</div>
+						</div>
+					)}
+
+					{/* Right Content Panel */}
+					<div className="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between gap-5 overflow-hidden">
+						<div>
+							<div className="flex flex-wrap items-center justify-between gap-2 mb-3.5 font-mono text-[11px]">
+								<span className="text-cobalt-600 dark:text-cobalt-400 font-semibold uppercase tracking-[0.14em]">
+									{project.category}
+								</span>
+								<div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-titanium-100 dark:bg-white/[0.06] text-[10px] tracking-wider uppercase">
+									<span
+										className={`w-1.5 h-1.5 rounded-full ${
+											project.isLocal ? 'bg-amber-400' : 'bg-liveGreen'
+										}`}
+									/>
+									<span className="text-titanium-700 dark:text-titanium-300 font-medium">
+										{project.isLocal ? 'Local' : 'En Ligne'}
+									</span>
+								</div>
+							</div>
+
+							<h3 className="font-display text-2xl sm:text-3xl font-bold text-titanium-900 dark:text-white tracking-tight leading-snug group-hover:text-cobalt-600 dark:group-hover:text-cobalt-400 transition-colors mb-2 line-clamp-2">
+								{project.title}
+							</h3>
+
+							{project.subtitle && (
+								<p className="font-mono text-xs text-cobalt-600 dark:text-cobalt-400/90 mb-3 truncate">
+									{project.subtitle}
+								</p>
+							)}
+
+							<p className="text-titanium-600 dark:text-titanium-300 text-sm leading-relaxed line-clamp-3">
+								{project.summary}
+							</p>
+						</div>
+
+						<div className="space-y-4">
+							<div className="flex flex-wrap gap-1.5">
+								{project.tech.slice(0, 5).map((t, i) => (
+									<span
+										key={i}
+										className="px-2.5 py-1 rounded-md font-mono text-[11px] bg-titanium-100 dark:bg-white/[0.05] border border-titanium-900/10 dark:border-white/[0.08] text-titanium-700 dark:text-titanium-300"
+									>
+										{t}
+									</span>
+								))}
+							</div>
+
+							<div className="pt-4 border-t border-titanium-900/10 dark:border-white/[0.08] flex items-center justify-between">
+								<span className="inline-flex items-center gap-2 font-mono text-xs font-semibold text-titanium-900 dark:text-white group-hover:text-cobalt-600 dark:group-hover:text-cobalt-400 transition-colors">
+									<span>{lang === 'fr' ? 'Ouvrir le dossier complet' : 'Open full case study'}</span>
+									<ArrowUpRightSvg className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+								</span>
+								{project.link && (
+									<a
+										href={project.link}
+										target="_blank"
+										rel="noopener noreferrer"
+										onClick={(e) => e.stopPropagation()}
+										className="px-3.5 py-1.5 rounded-lg bg-cobalt-600 hover:bg-cobalt-500 text-white font-mono text-[11px] font-semibold transition-colors"
+									>
+										{lang === 'fr' ? 'Visiter ↗' : 'Visit ↗'}
+									</a>
+								)}
+							</div>
+						</div>
+					</div>
+				</div>
+			</SpotlightCard>
+		</div>
+	);
+};
+
+/* Compact Grid Card */
+const GridProjectCard = ({ project, onClick, index, lang }) => {
 	const num = String(index + 1).padStart(2, '0');
 
 	return (
@@ -117,7 +241,6 @@ const ProjectCard = ({ project, onClick, index, lang }) => {
 			whileInView={{ opacity: 1, y: 0 }}
 			viewport={{ once: true, margin: '-40px' }}
 			transition={{ delay: (index % 3) * 0.05, duration: 0.5, ease: easeExpo }}
-			className={project.featured ? 'md:col-span-2' : ''}
 		>
 			<SpotlightCard
 				onClick={() => onClick(project)}
@@ -131,25 +254,19 @@ const ProjectCard = ({ project, onClick, index, lang }) => {
 				}}
 				className="h-full cursor-pointer group hover:-translate-y-1 transition-transform duration-300"
 			>
-				{/* Top Meta Strip */}
 				<div className="px-5 py-3 border-b border-titanium-900/10 dark:border-white/[0.08] flex items-center justify-between gap-3 font-mono text-[11px]">
 					<div className="flex items-center gap-2.5">
 						<span className="text-cobalt-600 dark:text-cobalt-400 font-semibold">{num}</span>
 						<span className="text-titanium-500 dark:text-titanium-400">{project.category}</span>
 					</div>
 					<div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-titanium-100 dark:bg-white/[0.05] text-[10px] tracking-wider uppercase">
-						<span
-							className={`w-1.5 h-1.5 rounded-full ${
-								project.isLocal ? 'bg-amber-400' : 'bg-liveGreen'
-							}`}
-						/>
+						<span className={`w-1.5 h-1.5 rounded-full ${project.isLocal ? 'bg-amber-400' : 'bg-liveGreen'}`} />
 						<span className="text-titanium-700 dark:text-titanium-300 font-medium">
 							{project.isLocal ? 'Local' : 'En Ligne'}
 						</span>
 					</div>
 				</div>
 
-				{/* Image Preview */}
 				{project.images && project.images.length > 0 && (
 					<div className="relative w-full h-48 sm:h-52 overflow-hidden bg-carbon-950 border-b border-titanium-900/10 dark:border-white/[0.08]">
 						<img
@@ -157,54 +274,24 @@ const ProjectCard = ({ project, onClick, index, lang }) => {
 							alt={project.title}
 							className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
 						/>
-						<div className="absolute inset-0 bg-gradient-to-t from-carbon-950/60 via-transparent to-transparent opacity-70 group-hover:opacity-40 transition-opacity duration-300" />
-						<div className="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-carbon-950/80 backdrop-blur-md text-titanium-100 font-mono text-[10px] tracking-wider uppercase border border-white/10">
-							{String(project.images.length).padStart(2, '0')}{' '}
-							{project.images.length > 1
-								? lang === 'fr'
-									? 'vues'
-									: 'views'
-								: lang === 'fr'
-								? 'vue'
-								: 'view'}
-						</div>
 					</div>
 				)}
 
-				{/* Content */}
 				<div className="p-6 flex-1 flex flex-col justify-between gap-5">
 					<div>
 						<h3 className="font-display text-lg sm:text-xl font-bold text-titanium-900 dark:text-white tracking-tight leading-snug group-hover:text-cobalt-600 dark:group-hover:text-cobalt-400 transition-colors mb-1.5">
 							{project.title}
 						</h3>
-						{project.subtitle && (
-							<p className="font-mono text-[11px] text-cobalt-600 dark:text-cobalt-400/90 mb-2.5">
-								{project.subtitle}
-							</p>
-						)}
 						<p className="text-titanium-600 dark:text-titanium-400 text-xs sm:text-sm leading-relaxed">
 							{project.summary}
 						</p>
 					</div>
 
-					<div className="space-y-4">
-						<div className="flex flex-wrap gap-1.5">
-							{project.tech.slice(0, 5).map((t, i) => (
-								<span
-									key={i}
-									className="px-2.5 py-1 rounded-md font-mono text-[10px] bg-titanium-100 dark:bg-white/[0.04] border border-titanium-900/10 dark:border-white/[0.08] text-titanium-600 dark:text-titanium-300"
-								>
-									{t}
-								</span>
-							))}
-						</div>
-
-						<div className="pt-3.5 border-t border-titanium-900/10 dark:border-white/[0.08] flex items-center justify-between font-mono text-xs">
-							<span className="text-titanium-900 dark:text-white font-medium group-hover:text-cobalt-600 dark:group-hover:text-cobalt-400 transition-colors">
-								{lang === 'fr' ? 'Voir le dossier' : 'View case study'}
-							</span>
-							<ArrowUpRightSvg className="w-4 h-4 text-titanium-500 group-hover:text-cobalt-500 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-						</div>
+					<div className="pt-3.5 border-t border-titanium-900/10 dark:border-white/[0.08] flex items-center justify-between font-mono text-xs">
+						<span className="text-titanium-900 dark:text-white font-medium group-hover:text-cobalt-600 dark:group-hover:text-cobalt-400 transition-colors">
+							{lang === 'fr' ? 'Voir le dossier' : 'View case study'}
+						</span>
+						<ArrowUpRightSvg className="w-4 h-4 text-titanium-500 group-hover:text-cobalt-500 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
 					</div>
 				</div>
 			</SpotlightCard>
@@ -218,6 +305,7 @@ const Projects = () => {
 
 	const [selectedProject, setSelectedProject] = useState(null);
 	const [activeFilter, setActiveFilter] = useState('ALL');
+	const [layoutMode, setLayoutMode] = useState('stack');
 	const [activeImageIdx, setActiveImageIdx] = useState(0);
 	const [lightboxImage, setLightboxImage] = useState(null);
 
@@ -263,21 +351,47 @@ const Projects = () => {
 
 	return (
 		<section id="projects" className="scroll-mt-24 py-8">
-			{/* Section Header + Filter Pills */}
+			{/* Section Header + Layout Switcher + Category Filters */}
 			<motion.div
 				initial={{ opacity: 0, y: 18 }}
 				whileInView={{ opacity: 1, y: 0 }}
 				viewport={{ once: true, margin: '-80px' }}
 				transition={{ duration: 0.65, ease: easeExpo }}
-				className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12"
+				className="space-y-6 mb-12"
 			>
-				<div>
-					<p className="font-mono text-xs uppercase tracking-[0.2em] text-cobalt-600 dark:text-cobalt-400 mb-2">
-						03 · {lang === 'fr' ? 'Réalisations' : 'Selected Works'} ({String(filteredProjects.length).padStart(2, '0')})
-					</p>
-					<h2 className="font-display text-4xl sm:text-5xl font-bold tracking-[-0.03em] text-titanium-900 dark:text-white">
-						{p.title} <span className="cobalt-text-gradient">{p.titleHighlight}</span>
-					</h2>
+				<div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+					<div>
+						<p className="font-mono text-xs uppercase tracking-[0.2em] text-cobalt-600 dark:text-cobalt-400 mb-2">
+							03 · {lang === 'fr' ? 'Réalisations' : 'Selected Works'} ({String(filteredProjects.length).padStart(2, '0')})
+						</p>
+						<h2 className="font-display text-4xl sm:text-5xl font-bold tracking-[-0.03em] text-titanium-900 dark:text-white">
+							{p.title} <span className="cobalt-text-gradient">{p.titleHighlight}</span>
+						</h2>
+					</div>
+
+					{/* Empilé (Sticky Stack) / Grille Toggle */}
+					<div className="inline-flex p-1 rounded-xl titanium-surface self-start md:self-auto">
+						<button
+							onClick={() => setLayoutMode('stack')}
+							className={`px-4 py-2 rounded-lg font-mono text-xs font-semibold transition-all duration-200 ${
+								layoutMode === 'stack'
+									? 'bg-cobalt-600 text-white shadow-sm'
+									: 'text-titanium-600 dark:text-titanium-400 hover:text-titanium-900 dark:hover:text-white'
+							}`}
+						>
+							{lang === 'fr' ? 'Effet Empilé' : 'Sticky Stack'}
+						</button>
+						<button
+							onClick={() => setLayoutMode('grid')}
+							className={`px-4 py-2 rounded-lg font-mono text-xs font-semibold transition-all duration-200 ${
+								layoutMode === 'grid'
+									? 'bg-cobalt-600 text-white shadow-sm'
+									: 'text-titanium-600 dark:text-titanium-400 hover:text-titanium-900 dark:hover:text-white'
+							}`}
+						>
+							{lang === 'fr' ? 'Vue Grille' : 'Grid View'}
+						</button>
+					</div>
 				</div>
 
 				<div className="flex flex-wrap gap-2">
@@ -301,20 +415,35 @@ const Projects = () => {
 				</div>
 			</motion.div>
 
-			{/* Projects Grid */}
-			<div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-				{filteredProjects.map((project, index) => (
-					<ProjectCard
-						key={project.id}
-						project={project}
-						onClick={handleOpenProject}
-						index={index}
-						lang={lang}
-					/>
-				))}
-			</div>
+			{/* Sticky Overlapping Stack Mode OR Grid Mode */}
+			{layoutMode === 'stack' ? (
+				<div className="relative space-y-10 pb-10">
+					{filteredProjects.map((project, index) => (
+						<StickyStackCard
+							key={project.id}
+							project={project}
+							onClick={handleOpenProject}
+							index={index}
+							total={filteredProjects.length}
+							lang={lang}
+						/>
+					))}
+				</div>
+			) : (
+				<div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+					{filteredProjects.map((project, index) => (
+						<GridProjectCard
+							key={project.id}
+							project={project}
+							onClick={handleOpenProject}
+							index={index}
+							lang={lang}
+						/>
+					))}
+				</div>
+			)}
 
-			{/* Project Modal — Instant clean unmount so consecutive clicks always work */}
+			{/* Project Modal — Clean unmount so consecutive clicks always work */}
 			{selectedProject && (
 				<div
 					className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 bg-carbon-950/80 backdrop-blur-md"
@@ -444,12 +573,10 @@ const Projects = () => {
 								</div>
 							)}
 
-							{/* Description */}
 							<p className="text-sm sm:text-base text-titanium-700 dark:text-titanium-300 leading-relaxed">
 								{selectedProject.description}
 							</p>
 
-							{/* Key Realizations */}
 							{selectedProject.highlights && selectedProject.highlights.length > 0 && (
 								<ul className="space-y-2.5">
 									{selectedProject.highlights.map((item, idx) => (
@@ -464,7 +591,6 @@ const Projects = () => {
 								</ul>
 							)}
 
-							{/* Tech Tags */}
 							<div className="flex flex-wrap gap-2">
 								{selectedProject.tech.map((tech, idx) => (
 									<span
@@ -476,7 +602,6 @@ const Projects = () => {
 								))}
 							</div>
 
-							{/* Actions */}
 							<div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-titanium-900/10 dark:border-white/[0.08]">
 								{selectedProject.link && selectedProject.link !== '#' ? (
 									<a

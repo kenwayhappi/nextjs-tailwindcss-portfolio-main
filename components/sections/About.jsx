@@ -2,24 +2,9 @@ import { motion } from 'framer-motion';
 import { useLanguage } from '../../contexts/LanguageContext';
 import SpotlightCard from '../shared/SpotlightCard';
 import { DisciplineGlyph, DiamondBulletSvg } from '../shared/CustomIcons';
+import TechShowcase from './TechShowcase';
 
 const easeExpo = [0.22, 1, 0.36, 1];
-
-const stackTicker = [
-	'NEXT.JS',
-	'REACT',
-	'REACT NATIVE',
-	'LARAVEL 12',
-	'PHP 8',
-	'NODE.JS',
-	'POSTGRESQL',
-	'SUPABASE',
-	'WORDPRESS SUR-MESURE',
-	'DOCKER',
-	'TAILWIND CSS',
-	'R SHINY',
-	'GEMINI AI',
-];
 
 const aiTools = ['Cursor', 'GitHub Copilot', 'Claude', 'AI Engineering'];
 
@@ -147,20 +132,8 @@ const About = () => {
 				))}
 			</div>
 
-			{/* Precision Stack Ticker */}
-			<div className="mt-10 py-3.5 rounded-xl titanium-surface overflow-hidden">
-				<div className="flex w-max animate-marquee">
-					{[...stackTicker, ...stackTicker].map((item, idx) => (
-						<span
-							key={idx}
-							className="inline-flex items-center gap-6 px-5 font-mono text-[11px] tracking-[0.18em] text-titanium-500 dark:text-titanium-400 whitespace-nowrap"
-						>
-							<span>{item}</span>
-							<span className="w-1 h-1 rounded-full bg-cobalt-500/70" />
-						</span>
-					))}
-				</div>
-			</div>
+			{/* Interactive 3D Tech Globe, Grid View & Animated Official-Icon Marquee */}
+			<TechShowcase />
 		</section>
 	);
 };
