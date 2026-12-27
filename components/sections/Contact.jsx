@@ -1,40 +1,16 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useLanguage } from '../../contexts/LanguageContext';
-import SpotlightCard from '../shared/SpotlightCard';
+import TiltSpotlight3D from '../shared/TiltSpotlight3D';
 import { ArrowUpRightSvg, ArrowRightSvg } from '../shared/CustomIcons';
 
 const easeExpo = [0.22, 1, 0.36, 1];
 
 const contactChannels = [
-	{
-		key: 'whatsapp',
-		num: '01',
-		label: 'WhatsApp Direct',
-		value: '(+237) 673-56-32-69',
-		href: 'https://wa.me/237673563269',
-	},
-	{
-		key: 'phone',
-		num: '02',
-		label: 'Téléphone & SMS',
-		value: '(+237) 697-48-60-59',
-		href: 'tel:+237697486059',
-	},
-	{
-		key: 'email',
-		num: '03',
-		label: 'Email Professionnel',
-		value: 'kenwayhappi@gmail.com',
-		href: 'mailto:kenwayhappi@gmail.com',
-	},
-	{
-		key: 'location',
-		num: '04',
-		label: 'Localisation',
-		value: 'Douala, Cameroun',
-		href: null,
-	},
+	{ key: 'whatsapp', num: '01', label: 'WhatsApp Direct', value: '(+237) 673-56-32-69', href: 'https://wa.me/237673563269' },
+	{ key: 'phone', num: '02', label: 'Téléphone & SMS', value: '(+237) 697-48-60-59', href: 'tel:+237697486059' },
+	{ key: 'email', num: '03', label: 'Email Professionnel', value: 'kenwayhappi@gmail.com', href: 'mailto:kenwayhappi@gmail.com' },
+	{ key: 'location', num: '04', label: 'Localisation', value: 'Douala, Cameroun', href: null },
 ];
 
 const Contact = () => {
@@ -54,11 +30,7 @@ const Contact = () => {
 		const { name, email, message } = formData;
 		const waNumber = '237673563269';
 		const waText = c.waMessage(name, email, message);
-		window.open(
-			'https://wa.me/' + waNumber + '?text=' + encodeURIComponent(waText),
-			'_blank',
-			'noopener,noreferrer'
-		);
+		window.open('https://wa.me/' + waNumber + '?text=' + encodeURIComponent(waText), '_blank', 'noopener,noreferrer');
 		setTimeout(() => setIsSubmitting(false), 1500);
 	};
 
@@ -68,10 +40,10 @@ const Contact = () => {
 	return (
 		<section id="contact" className="scroll-mt-24 py-8 pb-20">
 			<motion.div
-				initial={{ opacity: 0, y: 18 }}
+				initial={{ opacity: 0, y: 24 }}
 				whileInView={{ opacity: 1, y: 0 }}
 				viewport={{ once: true, margin: '-80px' }}
-				transition={{ duration: 0.65, ease: easeExpo }}
+				transition={{ duration: 0.75, ease: easeExpo }}
 				className="mb-12"
 			>
 				<p className="font-mono text-xs uppercase tracking-[0.2em] text-cobalt-600 dark:text-cobalt-400 mb-2">
@@ -83,31 +55,25 @@ const Contact = () => {
 			</motion.div>
 
 			<div className="grid lg:grid-cols-12 gap-8">
-				{/* Left — Direct Contact Channels */}
 				<div className="lg:col-span-5 flex flex-col justify-between gap-6">
 					<div className="space-y-4">
-						<p className="text-titanium-600 dark:text-titanium-400 text-base leading-relaxed">
-							{c.description}
-						</p>
-
+						<p className="text-titanium-600 dark:text-titanium-400 text-base leading-relaxed">{c.description}</p>
 						<div className="grid sm:grid-cols-2 lg:grid-cols-1 gap-3">
 							{contactChannels.map((item) => {
 								const content = (
-									<SpotlightCard className="p-4 group">
+									<TiltSpotlight3D className="p-4 group">
 										<div className="flex items-center justify-between gap-3">
 											<div className="min-w-0">
 												<p className="font-mono text-[10px] uppercase tracking-[0.14em] text-cobalt-600 dark:text-cobalt-400 mb-0.5">
 													{item.num} · {item.label}
 												</p>
-												<p className="text-sm font-semibold text-titanium-900 dark:text-white truncate">
-													{item.value}
-												</p>
+												<p className="text-sm font-semibold text-titanium-900 dark:text-white truncate">{item.value}</p>
 											</div>
 											{item.href && (
 												<ArrowUpRightSvg className="w-4 h-4 text-titanium-400 group-hover:text-cobalt-500 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 flex-shrink-0" />
 											)}
 										</div>
-									</SpotlightCard>
+									</TiltSpotlight3D>
 								);
 
 								return item.href ? (
@@ -138,13 +104,10 @@ const Contact = () => {
 					</a>
 				</div>
 
-				{/* Right — Precision Form */}
 				<div className="lg:col-span-7">
-					<SpotlightCard className="p-7 sm:p-9">
-						<div className="flex items-center justify-between mb-6 pb-4 border-b border-titanium-900/10 dark:border-white/[0.08]">
-							<h3 className="font-display text-lg font-bold text-titanium-900 dark:text-white">
-								{c.formTitle}
-							</h3>
+					<TiltSpotlight3D maxTilt={4} className="p-7 sm:p-9">
+						<div className="flex items-center justify-between mb-6 pb-4 border-b border-titanium-900/10 dark:border-white/10">
+							<h3 className="font-display text-lg font-bold text-titanium-900 dark:text-white">{c.formTitle}</h3>
 							<span className="font-mono text-[10px] uppercase tracking-[0.16em] text-cobalt-600 dark:text-cobalt-400">
 								WHATSAPP DIRECT
 							</span>
@@ -152,10 +115,7 @@ const Contact = () => {
 
 						<form onSubmit={handleSubmit} className="space-y-5">
 							<div>
-								<label
-									htmlFor="name"
-									className="block font-mono text-xs text-titanium-600 dark:text-titanium-300 font-medium mb-2"
-								>
+								<label htmlFor="name" className="block font-mono text-xs text-titanium-600 dark:text-titanium-300 font-medium mb-2">
 									{c.nameLabel}
 								</label>
 								<input
@@ -171,10 +131,7 @@ const Contact = () => {
 							</div>
 
 							<div>
-								<label
-									htmlFor="email"
-									className="block font-mono text-xs text-titanium-600 dark:text-titanium-300 font-medium mb-2"
-								>
+								<label htmlFor="email" className="block font-mono text-xs text-titanium-600 dark:text-titanium-300 font-medium mb-2">
 									{c.emailLabel}
 								</label>
 								<input
@@ -190,10 +147,7 @@ const Contact = () => {
 							</div>
 
 							<div>
-								<label
-									htmlFor="message"
-									className="block font-mono text-xs text-titanium-600 dark:text-titanium-300 font-medium mb-2"
-								>
+								<label htmlFor="message" className="block font-mono text-xs text-titanium-600 dark:text-titanium-300 font-medium mb-2">
 									{c.messageLabel}
 								</label>
 								<textarea
@@ -217,7 +171,7 @@ const Contact = () => {
 								<ArrowRightSvg className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
 							</button>
 						</form>
-					</SpotlightCard>
+					</TiltSpotlight3D>
 				</div>
 			</div>
 		</section>

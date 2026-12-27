@@ -16,12 +16,8 @@
 }
 
 @layer utilities {
-  .titanium-border {
-    @apply border border-titanium-900/10 dark:border-white/[0.08];
-  }
-
   .titanium-surface {
-    @apply bg-white/90 dark:bg-carbon-900/80 backdrop-blur-xl border border-titanium-900/10 dark:border-white/[0.08] shadow-sm dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.06)];
+    @apply bg-white/90 dark:bg-carbon-900/80 backdrop-blur-xl border border-titanium-900/10 dark:border-white/10 shadow-sm dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.06)];
   }
 
   .titanium-heading-gradient {

@@ -30,10 +30,7 @@ const DefaultLayout = ({ children }) => {
 			</Head>
 
 			{/* Top Cobalt Reading Progress Line */}
-			<div
-				className="fixed top-0 left-0 right-0 h-[2px] z-[60] pointer-events-none bg-transparent"
-				aria-hidden="true"
-			>
+			<div className="fixed top-0 left-0 right-0 h-[2px] z-[60] pointer-events-none" aria-hidden="true">
 				<div
 					className="h-full bg-gradient-to-r from-cobalt-600 via-cobalt-400 to-titanium-200 origin-left transition-transform duration-150 ease-out"
 					style={{ transform: `scaleX(${scrollProgress})` }}

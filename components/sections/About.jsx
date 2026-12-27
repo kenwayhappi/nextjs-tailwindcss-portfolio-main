@@ -1,11 +1,10 @@
 import { motion } from 'framer-motion';
 import { useLanguage } from '../../contexts/LanguageContext';
-import SpotlightCard from '../shared/SpotlightCard';
+import TiltSpotlight3D from '../shared/TiltSpotlight3D';
 import { DisciplineGlyph, DiamondBulletSvg } from '../shared/CustomIcons';
 import TechShowcase from './TechShowcase';
 
 const easeExpo = [0.22, 1, 0.36, 1];
-
 const aiTools = ['Cursor', 'GitHub Copilot', 'Claude', 'AI Engineering'];
 
 const About = () => {
@@ -14,7 +13,6 @@ const About = () => {
 
 	return (
 		<section id="about" className="scroll-mt-24 py-8">
-			{/* Section Header */}
 			<motion.div
 				initial={{ opacity: 0, y: 18 }}
 				whileInView={{ opacity: 1, y: 0 }}
@@ -35,86 +33,75 @@ const About = () => {
 				</p>
 			</motion.div>
 
-			{/* Bento Grid with Mouse Spotlight Cards */}
 			<div className="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-6">
-				{/* Bio Narrative */}
-				<SpotlightCard className="lg:col-span-7 p-7 sm:p-8">
-					<div className="space-y-4">
-						<p className="text-base sm:text-lg leading-relaxed text-titanium-800 dark:text-titanium-200">
-							{a.whoP1}
-							<strong className="font-semibold text-cobalt-600 dark:text-cobalt-400">
-								{a.whoP1Bold}
-							</strong>
-							{a.whoP1Rest}
-						</p>
-						<p className="text-sm sm:text-base leading-relaxed text-titanium-600 dark:text-titanium-400">
-							{a.whoP2Start}
-							<strong className="font-semibold text-titanium-900 dark:text-white">
-								{a.whoP2Bold}
-							</strong>
-							{a.whoP2End}
-						</p>
-					</div>
-				</SpotlightCard>
-
-				{/* AI & Agile Methodology */}
-				<SpotlightCard className="lg:col-span-5 p-7 sm:p-8">
-					<div className="flex flex-col justify-between h-full gap-6">
-						<div>
-							<div className="flex items-center justify-between mb-3">
-								<h3 className="font-display text-lg font-bold text-titanium-900 dark:text-white">
-									{a.aiTitle}
-								</h3>
-								<span className="font-mono text-[10px] uppercase tracking-[0.16em] text-cobalt-600 dark:text-cobalt-400">
-									WORKFLOW
-								</span>
-							</div>
-							<p className="text-sm text-titanium-600 dark:text-titanium-400 leading-relaxed mb-4">
-								{a.aiText}
+				<div className="lg:col-span-7">
+					<TiltSpotlight3D maxTilt={4} className="p-7 sm:p-8 h-full">
+						<div className="space-y-4">
+							<p className="text-base sm:text-lg leading-relaxed text-titanium-800 dark:text-titanium-200">
+								{a.whoP1}
+								<strong className="font-semibold text-cobalt-600 dark:text-cobalt-400">{a.whoP1Bold}</strong>
+								{a.whoP1Rest}
 							</p>
-							<div className="flex flex-wrap gap-2">
-								{aiTools.map((tool) => (
-									<span
-										key={tool}
-										className="px-2.5 py-1 rounded-lg font-mono text-[11px] bg-cobalt-500/10 border border-cobalt-500/20 text-cobalt-700 dark:text-cobalt-300"
-									>
-										{tool}
+							<p className="text-sm sm:text-base leading-relaxed text-titanium-600 dark:text-titanium-400">
+								{a.whoP2Start}
+								<strong className="font-semibold text-titanium-900 dark:text-white">{a.whoP2Bold}</strong>
+								{a.whoP2End}
+							</p>
+						</div>
+					</TiltSpotlight3D>
+				</div>
+
+				<div className="lg:col-span-5">
+					<TiltSpotlight3D maxTilt={4} className="p-7 sm:p-8 h-full">
+						<div className="flex flex-col justify-between h-full gap-6">
+							<div>
+								<div className="flex items-center justify-between mb-3">
+									<h3 className="font-display text-lg font-bold text-titanium-900 dark:text-white">{a.aiTitle}</h3>
+									<span className="font-mono text-[10px] uppercase tracking-[0.16em] text-cobalt-600 dark:text-cobalt-400">
+										WORKFLOW
 									</span>
-								))}
+								</div>
+								<p className="text-sm text-titanium-600 dark:text-titanium-400 leading-relaxed mb-4">{a.aiText}</p>
+								<div className="flex flex-wrap gap-2">
+									{aiTools.map((tool) => (
+										<span
+											key={tool}
+											className="px-2.5 py-1 rounded-lg font-mono text-[11px] bg-cobalt-500/10 border border-cobalt-500/20 text-cobalt-700 dark:text-cobalt-300"
+										>
+											{tool}
+										</span>
+									))}
+								</div>
+							</div>
+
+							<div className="pt-5 border-t border-titanium-900/10 dark:border-white/10">
+								<p className="font-mono text-[11px] uppercase tracking-[0.16em] text-titanium-500 dark:text-titanium-400 mb-3">
+									{a.methodTitle}
+								</p>
+								<ul className="space-y-2">
+									{a.methodItems.map((item, idx) => (
+										<li key={idx} className="flex items-center gap-2.5 text-xs sm:text-sm text-titanium-700 dark:text-titanium-300">
+											<DiamondBulletSvg className="w-2.5 h-2.5 text-cobalt-500 flex-shrink-0" />
+											<span>{item}</span>
+										</li>
+									))}
+								</ul>
 							</div>
 						</div>
-
-						<div className="pt-5 border-t border-titanium-900/10 dark:border-white/[0.08]">
-							<p className="font-mono text-[11px] uppercase tracking-[0.16em] text-titanium-500 dark:text-titanium-400 mb-3">
-								{a.methodTitle}
-							</p>
-							<ul className="space-y-2">
-								{a.methodItems.map((item, idx) => (
-									<li
-										key={idx}
-										className="flex items-center gap-2.5 text-xs sm:text-sm text-titanium-700 dark:text-titanium-300"
-									>
-										<DiamondBulletSvg className="w-2.5 h-2.5 text-cobalt-500 flex-shrink-0" />
-										<span>{item}</span>
-									</li>
-								))}
-							</ul>
-						</div>
-					</div>
-				</SpotlightCard>
+					</TiltSpotlight3D>
+				</div>
 			</div>
 
-			{/* 6 Engineering Disciplines Spotlight Grid */}
 			<div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
 				{a.skills.map((skill, index) => (
 					<motion.div
 						key={index}
-						initial={{ opacity: 0, y: 16 }}
+						initial={{ opacity: 0, y: 18 }}
 						whileInView={{ opacity: 1, y: 0 }}
 						viewport={{ once: true, margin: '-40px' }}
-						transition={{ duration: 0.5, delay: index * 0.05, ease: easeExpo }}
+						transition={{ duration: 0.55, delay: index * 0.06, ease: easeExpo }}
 					>
-						<SpotlightCard className="p-6 h-full group">
+						<TiltSpotlight3D className="p-6 h-full group">
 							<div className="flex items-center justify-between mb-4">
 								<div className="w-10 h-10 rounded-xl bg-cobalt-500/10 border border-cobalt-500/20 flex items-center justify-center text-cobalt-600 dark:text-cobalt-400">
 									<DisciplineGlyph index={index} className="w-5 h-5" />
@@ -127,12 +114,11 @@ const About = () => {
 							<p className="font-mono text-xs text-titanium-500 dark:text-titanium-400 leading-relaxed">
 								{skill.tech}
 							</p>
-						</SpotlightCard>
+						</TiltSpotlight3D>
 					</motion.div>
 				))}
 			</div>
 
-			{/* Interactive 3D Tech Globe, Grid View & Animated Official-Icon Marquee */}
 			<TechShowcase />
 		</section>
 	);
